@@ -1,0 +1,4 @@
+fecha,pm1_ugm3,pm25_ugm3,pm10_ugm3,temperatura_c,humedad_pct,temperatura_interna_c,humedad_interna_pct,relay,senal
+2026-12-01 00:03:09,0,0,0,28.8,20.5,29.6,17.6,0,25
+2026-12-01 00:08:10,0,0,0,28.8,20.4,29.7,17,0,28
+2026-12-01 00:13:09,0,0,0,28.8,20.5,29.8,17.4,0,28
