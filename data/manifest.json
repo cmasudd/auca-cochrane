@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T00:16:56-03:00",
+  "updated_at": "2026-12-09T01:16:56-03:00",
   "timezone": "America/Santiago",
   "max_csv_bytes": 41943040,
   "variables": {
@@ -103,7 +103,7 @@
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-09T00:13:41-03:00",
+      "latest_at": "2026-12-09T01:13:41-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-1/2026-07-part-001.csv"
@@ -141,7 +141,7 @@
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-09T00:13:27-03:00",
+      "latest_at": "2026-12-09T01:13:28-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-2/2026-07-part-001.csv"
@@ -179,7 +179,7 @@
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-09T00:16:56-03:00",
+      "latest_at": "2026-12-09T01:16:56-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-3/2026-07-part-001.csv"
@@ -217,7 +217,7 @@
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-09T00:12:47-03:00",
+      "latest_at": "2026-12-09T01:12:47-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-4/2026-07-part-001.csv"
