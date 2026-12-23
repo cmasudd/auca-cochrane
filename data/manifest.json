@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T17:15:28-03:00",
+  "updated_at": "2026-12-23T18:15:28-03:00",
   "timezone": "America/Santiago",
   "max_csv_bytes": 41943040,
   "variables": {
@@ -11,7 +11,7 @@
       "unit": "µg/m³",
       "color": "#75b8c2",
       "decimals": 0,
-      "category": "ambiente"
+      "category": "particulas"
     },
     "pm25": {
       "column": "pm25_ugm3",
@@ -20,7 +20,7 @@
       "unit": "µg/m³",
       "color": "#1f5d58",
       "decimals": 0,
-      "category": "ambiente"
+      "category": "particulas"
     },
     "pm10": {
       "column": "pm10_ugm3",
@@ -29,43 +29,61 @@
       "unit": "µg/m³",
       "color": "#e3a83c",
       "decimals": 0,
-      "category": "ambiente"
+      "category": "particulas"
     },
-    "temp": {
-      "column": "temperatura_c",
-      "label": "Temperatura ambiental",
-      "shortLabel": "Temperatura",
+    "temp_external": {
+      "column": "temperatura_externa_c",
+      "label": "Temperatura externa",
+      "shortLabel": "Temp. externa",
       "unit": "°C",
       "color": "#b94b3d",
       "decimals": 1,
-      "category": "ambiente"
+      "category": "externa"
     },
-    "hum": {
-      "column": "humedad_pct",
-      "label": "Humedad ambiental",
-      "shortLabel": "Humedad",
+    "hum_external": {
+      "column": "humedad_externa_pct",
+      "label": "Humedad externa",
+      "shortLabel": "Hum. externa",
       "unit": "%",
       "color": "#4f86a6",
       "decimals": 1,
-      "category": "ambiente"
+      "category": "externa"
     },
     "temp_internal": {
       "column": "temperatura_interna_c",
-      "label": "Temperatura interna del equipo",
+      "label": "Temperatura interna del gabinete",
       "shortLabel": "Temp. interna",
       "unit": "°C",
       "color": "#9d5f37",
       "decimals": 1,
-      "category": "operacion"
+      "category": "interna"
     },
     "hum_internal": {
       "column": "humedad_interna_pct",
-      "label": "Humedad interna del equipo",
+      "label": "Humedad interna del gabinete",
       "shortLabel": "Hum. interna",
       "unit": "%",
       "color": "#7a6ca8",
       "decimals": 1,
-      "category": "operacion"
+      "category": "interna"
+    },
+    "temp": {
+      "column": "temperatura_c",
+      "label": "Temperatura del sensor PMS5003",
+      "shortLabel": "Temp. PMS5003",
+      "unit": "°C",
+      "color": "#c2703d",
+      "decimals": 1,
+      "category": "pms"
+    },
+    "hum": {
+      "column": "humedad_pct",
+      "label": "Humedad del sensor PMS5003",
+      "shortLabel": "Hum. PMS5003",
+      "unit": "%",
+      "color": "#3d8f8a",
+      "decimals": 1,
+      "category": "pms"
     },
     "relay": {
       "column": "relay",
@@ -90,20 +108,28 @@
     {
       "device_id": 241,
       "code": "HIRI-AUCA-1",
+      "installed_at": "2026-12-18 09:04:00",
       "name": "AUCA 1",
       "location": "Cochrane",
+      "latitude": -47.250256,
+      "longitude": -72.557524,
+      "location_status": "confirmada",
+      "photo": "assets/fotos/auca1.jpeg",
+      "photo_position": "50% 18%",
       "variables": [
         "pm1",
         "pm25",
         "pm10",
-        "temp",
-        "hum",
+        "temp_external",
+        "hum_external",
         "temp_internal",
         "hum_internal",
+        "temp",
+        "hum",
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-23T17:12:13-03:00",
+      "latest_at": "2026-12-23T18:12:13-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-1/2026-07-part-001.csv"
@@ -128,20 +154,28 @@
     {
       "device_id": 242,
       "code": "HIRI-AUCA-2",
+      "installed_at": "2026-12-18 10:17:00",
       "name": "AUCA 2",
       "location": "Cochrane",
+      "latitude": -47.251535,
+      "longitude": -72.577631,
+      "location_status": "confirmada",
+      "photo": "assets/fotos/auca2.jpeg",
+      "photo_position": "50% 50%",
       "variables": [
         "pm1",
         "pm25",
         "pm10",
-        "temp",
-        "hum",
+        "temp_external",
+        "hum_external",
         "temp_internal",
         "hum_internal",
+        "temp",
+        "hum",
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-23T17:15:28-03:00",
+      "latest_at": "2026-12-23T18:15:28-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-2/2026-07-part-001.csv"
@@ -166,20 +200,28 @@
     {
       "device_id": 243,
       "code": "HIRI-AUCA-3",
+      "installed_at": "2026-12-18 16:42:00",
       "name": "AUCA 3",
       "location": "Cochrane",
+      "latitude": -47.25078,
+      "longitude": -72.57045,
+      "location_status": "confirmada",
+      "photo": "assets/fotos/auca3.jpeg",
+      "photo_position": "50% 36%",
       "variables": [
         "pm1",
         "pm25",
         "pm10",
-        "temp",
-        "hum",
+        "temp_external",
+        "hum_external",
         "temp_internal",
         "hum_internal",
+        "temp",
+        "hum",
         "relay",
         "signal"
       ],
-      "latest_at": "2026-12-23T17:12:20-03:00",
+      "latest_at": "2026-12-23T18:12:21-03:00",
       "months": {
         "2026-07": [
           "data/HIRI-AUCA-3/2026-07-part-001.csv"
@@ -204,16 +246,23 @@
     {
       "device_id": 244,
       "code": "HIRI-AUCA-4",
+      "installed_at": null,
       "name": "AUCA 4",
       "location": "Cochrane",
+      "latitude": -47.251,
+      "longitude": -72.564,
+      "location_status": "referencial",
+      "photo": null,
       "variables": [
         "pm1",
         "pm25",
         "pm10",
-        "temp",
-        "hum",
+        "temp_external",
+        "hum_external",
         "temp_internal",
         "hum_internal",
+        "temp",
+        "hum",
         "relay",
         "signal"
       ],
