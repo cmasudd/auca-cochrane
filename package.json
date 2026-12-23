@@ -5,6 +5,6 @@
   "description": "Web estática y publicador de datos de Plataforma AUCA Cochrane",
   "scripts": {
     "test": "npm run test:js",
-    "test:js": "node --check assets/js/config.js && node --check assets/js/data-service.js && node --check assets/js/charts.js && node --check assets/js/downloads.js && node --check assets/js/app.js"
+    "test:js": "node --check assets/js/config.js && node --check assets/js/data-service.js && node --check assets/js/charts.js && node --check assets/js/downloads.js && node --check assets/js/map.js && node --check assets/js/app.js"
   }
 }

@@ -4,27 +4,46 @@
     "code": "HIRI-AUCA-1",
     "name": "AUCA 1",
     "location": "Cochrane",
-    "variables": ["pm1", "pm25", "pm10", "temp", "hum", "temp_internal", "hum_internal", "relay", "signal"]
+    "latitude": -47.250256,
+    "longitude": -72.557524,
+    "location_status": "confirmada",
+    "photo": "assets/fotos/auca1.jpeg",
+    "photo_position": "50% 18%",
+    "variables": ["pm1", "pm25", "pm10", "temp_external", "hum_external", "temp_internal", "hum_internal", "temp", "hum", "relay", "signal"]
   },
   {
     "device_id": 242,
     "code": "HIRI-AUCA-2",
     "name": "AUCA 2",
     "location": "Cochrane",
-    "variables": ["pm1", "pm25", "pm10", "temp", "hum", "temp_internal", "hum_internal", "relay", "signal"]
+    "latitude": -47.251535,
+    "longitude": -72.577631,
+    "location_status": "confirmada",
+    "photo": "assets/fotos/auca2.jpeg",
+    "photo_position": "50% 50%",
+    "variables": ["pm1", "pm25", "pm10", "temp_external", "hum_external", "temp_internal", "hum_internal", "temp", "hum", "relay", "signal"]
   },
   {
     "device_id": 243,
     "code": "HIRI-AUCA-3",
     "name": "AUCA 3",
     "location": "Cochrane",
-    "variables": ["pm1", "pm25", "pm10", "temp", "hum", "temp_internal", "hum_internal", "relay", "signal"]
+    "latitude": -47.250780,
+    "longitude": -72.570450,
+    "location_status": "confirmada",
+    "photo": "assets/fotos/auca3.jpeg",
+    "photo_position": "50% 36%",
+    "variables": ["pm1", "pm25", "pm10", "temp_external", "hum_external", "temp_internal", "hum_internal", "temp", "hum", "relay", "signal"]
   },
   {
     "device_id": 244,
     "code": "HIRI-AUCA-4",
     "name": "AUCA 4",
     "location": "Cochrane",
-    "variables": ["pm1", "pm25", "pm10", "temp", "hum", "temp_internal", "hum_internal", "relay", "signal"]
+    "latitude": -47.251000,
+    "longitude": -72.564000,
+    "location_status": "referencial",
+    "photo": null,
+    "variables": ["pm1", "pm25", "pm10", "temp_external", "hum_external", "temp_internal", "hum_internal", "temp", "hum", "relay", "signal"]
   }
 ]

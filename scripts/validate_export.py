@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from export_monthly_csv import CSV_HEADER, MAX_FILE_BYTES, ROOT, VARIABLE_META
+from export_monthly_csv import CSV_HEADER, LEGACY_CSV_HEADER, MAX_FILE_BYTES, ROOT, VARIABLE_META
 
 
 def fail(message: str) -> None:
@@ -52,7 +52,7 @@ def main() -> None:
                     fail(f"{relative} supera 40 MiB")
                 with path.open(newline="", encoding="utf-8") as handle:
                     reader = csv.DictReader(handle)
-                    if reader.fieldnames != CSV_HEADER:
+                    if reader.fieldnames not in (CSV_HEADER, LEGACY_CSV_HEADER):
                         fail(f"Encabezado incorrecto en {relative}")
                     for row_number, row in enumerate(reader, start=2):
                         value = row["fecha"]

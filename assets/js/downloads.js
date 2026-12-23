@@ -3,8 +3,8 @@ function escapeCell(value) {
   return /[",\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-export function downloadSelection({ station, variableKey, variable, periodLabel, points }) {
-  const header = ["estacion", "codigo", "fecha", "variable", "unidad", "valor"];
+export function downloadSelection({ station, variableKey, variable, periodLabel, points, includeCorrected = false }) {
+  const header = ["estacion", "codigo", "fecha", "variable", "unidad", "valor", ...(includeCorrected ? ["valor_corregido_m1"] : [])];
   const lines = [header.join(",")];
   points.forEach((point) => {
     lines.push([
@@ -14,6 +14,7 @@ export function downloadSelection({ station, variableKey, variable, periodLabel,
       variable.label,
       variable.unit,
       point.value,
+      ...(includeCorrected ? [point.corrected === null ? "" : point.corrected.toFixed(3)] : []),
     ].map(escapeCell).join(","));
   });
 

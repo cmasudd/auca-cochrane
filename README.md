@@ -15,21 +15,33 @@ MariaDB local una vez por hora.
 | AUCA 3 | `HIRI-AUCA-3` | 243 |
 | AUCA 4 | `HIRI-AUCA-4` | 244 |
 
-Esta primera versión no publica fotografías ni geolocalización. Los nombres y
-ubicaciones definitivos se incorporarán solamente después de validarlos.
+Fotografías (`assets/fotos/`) y coordenadas se definen en
+`config/stations.json`. AUCA 4 tiene una ubicación referencial
+(`location_status: "referencial"`) y no tiene foto (`photo: null`) hasta que se
+confirme su instalación.
 
 ## Datos publicados
 
 - PM1, PM2.5 y PM10.
-- Temperatura y humedad ambientales.
-- Temperatura y humedad internas del equipo.
+- Temperatura y humedad externas (`temperatura_externa_c`, `humedad_externa_pct`).
+- Temperatura y humedad internas del gabinete (`temperatura_interna_c`, `humedad_interna_pct`).
+- Temperatura y humedad dentro del PMS5003 (`temperatura_c`, `humedad_pct`; se
+  conserva el nombre original de las columnas).
 - Estado del relé del calefactor.
 - Nivel de señal telefónica.
 
-Latitud, longitud y velocidad se excluyen porque no son necesarias para esta
+La latitud, longitud y velocidad que envía el módem se excluyen porque no son necesarias para esta
 etapa. Satélites y voltaje también se excluyen porque el perfil inicial encontró
 solo valores centinela o constantes. La evidencia y el criterio están en
 [`docs/PERFIL_DATOS.md`](docs/PERFIL_DATOS.md).
+
+## Corrección de PM2.5
+
+El explorador puede superponer PM2.5 corregido con el modelo M1 por equipo del
+informe de calibración frente a Grimm 11-D (`docs/`). Los coeficientes están en
+`CALIBRATION`, en `assets/js/config.js`. Se aplica solo a 0 < PM2.5 ≤ 500 µg/m³;
+el informe no calibra PM1 ni PM10. Los CSV publicados conservan la lectura
+original.
 
 ## Arquitectura
 
@@ -56,14 +68,16 @@ assets/css/responsive.css     escritorio, tablet y móvil
 assets/js/config.js           configuración y variables
 assets/js/data-service.js     CSV, manifiesto y lectura reciente
 assets/js/charts.js           Chart.js y estadísticas
+assets/js/map.js              mapa Leaflet de estaciones
 assets/js/downloads.js        descarga seleccionada
 assets/js/app.js              estado e interacciones
 config/stations.json          inventario de dispositivos
 scripts/                      exportación, validación y publicación
 ```
 
-Chart.js se sirve localmente desde `assets/vendor/`, por lo que una falla de un
-CDN no impide iniciar el gráfico.
+Chart.js y Leaflet se sirven localmente desde `assets/vendor/`, por lo que una
+falla de un CDN no impide iniciar el sitio. El fondo del mapa sí requiere
+OpenStreetMap.
 
 ## Exportación
 

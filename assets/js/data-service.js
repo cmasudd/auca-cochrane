@@ -69,6 +69,17 @@ export class DataService {
   async loadManifest() {
     const text = await this.fetchText(`${this.config.dataRoot}/manifest.json`, Date.now());
     this.manifest = JSON.parse(text);
+    // Fotos y ubicaciones viven en la configuración; el manifiesto solo las
+    // recibe en la siguiente exportación horaria.
+    try {
+      const configured = JSON.parse(await this.fetchText("config/stations.json", Date.now()));
+      this.manifest.stations = this.manifest.stations.map((station) => ({
+        ...station,
+        ...configured.find((item) => item.code === station.code),
+      }));
+    } catch (error) {
+      console.warn(`[Estaciones] ${error.message}`);
+    }
     return this.manifest;
   }
 

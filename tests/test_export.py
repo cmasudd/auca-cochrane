@@ -44,13 +44,24 @@ class ExportTests(unittest.TestCase):
         }
         self.assertFalse({4, 11, 12, 45, 46} & published_ids)
 
+    def test_climate_sources_are_distinct(self):
+        heater = MODULE.MODEL_VARIABLES["CALEFACTORCMAS"]
+        pms = MODULE.MODEL_VARIABLES["PMS5003"]
+        self.assertEqual((heater[3], heater[6]), ("temp_external", "hum_external"))
+        self.assertEqual((heater[58], heater[59]), ("temp_internal", "hum_internal"))
+        self.assertEqual((pms[3], pms[6]), ("temp", "hum"))
+        columns = [meta["column"] for meta in MODULE.VARIABLE_META.values()]
+        self.assertEqual(sorted(columns), sorted(MODULE.CSV_HEADER[1:]))
+
     def test_generated_files_match_contract(self):
         manifest_path = ROOT / "data" / "manifest.json"
         if not manifest_path.exists():
             self.skipTest("El backfill todavía no ha sido generado")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest["schema_version"], 1)
-        self.assertEqual(set(manifest["variables"]), set(MODULE.VARIABLE_META))
+        # Subconjunto: el manifiesto publicado puede ser anterior a una variable
+        # nueva; validate_export.py exige igualdad después de cada exportación.
+        self.assertLessEqual(set(manifest["variables"]), set(MODULE.VARIABLE_META))
         for station in manifest["stations"]:
             for month, paths in station["months"].items():
                 previous = None
@@ -60,7 +71,7 @@ class ExportTests(unittest.TestCase):
                     self.assertLessEqual(path.stat().st_size, MODULE.MAX_FILE_BYTES)
                     with path.open(newline="", encoding="utf-8") as handle:
                         reader = csv.DictReader(handle)
-                        self.assertEqual(reader.fieldnames, MODULE.CSV_HEADER)
+                        self.assertIn(reader.fieldnames, (MODULE.CSV_HEADER, MODULE.LEGACY_CSV_HEADER))
                         for row in reader:
                             self.assertTrue(row["fecha"].startswith(month))
                             if previous is not None:

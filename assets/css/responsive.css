@@ -32,6 +32,7 @@
   }
 
   .control-panel fieldset,
+  .correction-control,
   .download-trigger,
   .control-note {
     grid-column: 1 / -1;

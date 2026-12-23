@@ -43,7 +43,13 @@ CSV_HEADER = [
     "humedad_interna_pct",
     "relay",
     "senal",
+    "temperatura_externa_c",
+    "humedad_externa_pct",
 ]
+
+# Meses exportados antes de publicar el sensor externo. Siguen siendo válidos
+# hasta que se ejecute un backfill con --all.
+LEGACY_CSV_HEADER = CSV_HEADER[:-2]
 
 VARIABLE_META: dict[str, dict[str, Any]] = {
     "pm1": {
@@ -53,7 +59,7 @@ VARIABLE_META: dict[str, dict[str, Any]] = {
         "unit": "µg/m³",
         "color": "#75b8c2",
         "decimals": 0,
-        "category": "ambiente",
+        "category": "particulas",
     },
     "pm25": {
         "column": "pm25_ugm3",
@@ -62,7 +68,7 @@ VARIABLE_META: dict[str, dict[str, Any]] = {
         "unit": "µg/m³",
         "color": "#1f5d58",
         "decimals": 0,
-        "category": "ambiente",
+        "category": "particulas",
     },
     "pm10": {
         "column": "pm10_ugm3",
@@ -71,43 +77,61 @@ VARIABLE_META: dict[str, dict[str, Any]] = {
         "unit": "µg/m³",
         "color": "#e3a83c",
         "decimals": 0,
-        "category": "ambiente",
+        "category": "particulas",
     },
-    "temp": {
-        "column": "temperatura_c",
-        "label": "Temperatura ambiental",
-        "shortLabel": "Temperatura",
+    "temp_external": {
+        "column": "temperatura_externa_c",
+        "label": "Temperatura externa",
+        "shortLabel": "Temp. externa",
         "unit": "°C",
         "color": "#b94b3d",
         "decimals": 1,
-        "category": "ambiente",
+        "category": "externa",
     },
-    "hum": {
-        "column": "humedad_pct",
-        "label": "Humedad ambiental",
-        "shortLabel": "Humedad",
+    "hum_external": {
+        "column": "humedad_externa_pct",
+        "label": "Humedad externa",
+        "shortLabel": "Hum. externa",
         "unit": "%",
         "color": "#4f86a6",
         "decimals": 1,
-        "category": "ambiente",
+        "category": "externa",
     },
     "temp_internal": {
         "column": "temperatura_interna_c",
-        "label": "Temperatura interna del equipo",
+        "label": "Temperatura interna del gabinete",
         "shortLabel": "Temp. interna",
         "unit": "°C",
         "color": "#9d5f37",
         "decimals": 1,
-        "category": "operacion",
+        "category": "interna",
     },
     "hum_internal": {
         "column": "humedad_interna_pct",
-        "label": "Humedad interna del equipo",
+        "label": "Humedad interna del gabinete",
         "shortLabel": "Hum. interna",
         "unit": "%",
         "color": "#7a6ca8",
         "decimals": 1,
-        "category": "operacion",
+        "category": "interna",
+    },
+    "temp": {
+        "column": "temperatura_c",
+        "label": "Temperatura del sensor PMS5003",
+        "shortLabel": "Temp. PMS5003",
+        "unit": "°C",
+        "color": "#c2703d",
+        "decimals": 1,
+        "category": "pms",
+    },
+    "hum": {
+        "column": "humedad_pct",
+        "label": "Humedad del sensor PMS5003",
+        "shortLabel": "Hum. PMS5003",
+        "unit": "%",
+        "color": "#3d8f8a",
+        "decimals": 1,
+        "category": "pms",
     },
     "relay": {
         "column": "relay",
@@ -129,12 +153,19 @@ VARIABLE_META: dict[str, dict[str, Any]] = {
     },
 }
 
-# Solo variables que pasaron el perfil de datos del 24-08-2026. GPS y
+# Solo variables que pasaron el perfil de datos del 24-08-2026, más
+# la temperatura y humedad externas agregadas el 23-12-2026. GPS y
 # velocidad se excluyen por no ser necesarios; satélites (-1) y voltaje (0)
 # se excluyen porque no contienen información útil en el período revisado.
 MODEL_VARIABLES: dict[str, dict[int, str]] = {
     "PMS5003": {3: "temp", 6: "hum", 7: "pm1", 8: "pm25", 9: "pm10"},
-    "CALEFACTORCMAS": {57: "relay", 58: "temp_internal", 59: "hum_internal"},
+    "CALEFACTORCMAS": {
+        3: "temp_external",
+        6: "hum_external",
+        57: "relay",
+        58: "temp_internal",
+        59: "hum_internal",
+    },
     "SIM7600G": {15: "signal"},
 }
 

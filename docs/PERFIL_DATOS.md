@@ -1,6 +1,7 @@
 # Perfil y selección de datos
 
-Fecha de revisión: 2026-08-24
+Fecha de revisión: 2026-08-24. Actualizado el 2026-12-23: sensor externo y
+ubicaciones.
 
 Fuente: MariaDB local
 
@@ -31,7 +32,8 @@ medición y seguía enviando datos el 24 de agosto.
 | Origen | Variable | Decisión |
 |---|---|---|
 | PMS5003 | PM1, PM2.5 y PM10 | publicar; son el objetivo ambiental principal |
-| PMS5003 | temperatura y humedad | publicar; datos presentes en los cuatro equipos |
+| CALEFACTORCMAS (variables 3 y 6) | temperatura y humedad externas | publicar; miden el aire libre |
+| PMS5003 | temperatura y humedad | publicar identificadas como propias del sensor, no como ambientales |
 | CALEFACTORCMAS | temperatura y humedad internas | publicar como diagnóstico, claramente diferenciadas |
 | CALEFACTORCMAS | relé | publicar como estado operativo |
 | SIM7600G | intensidad de señal | publicar como diagnóstico de conectividad |
@@ -40,11 +42,10 @@ medición y seguía enviando datos el 24 de agosto.
 
 | Variable | Evidencia inicial | Razón |
 |---|---|---|
-| latitud y longitud | existen en los cuatro equipos | no hay geolocalización autorizada para la web; pueden revelar ubicación |
+| latitud y longitud del módem | valen `-1` en las lecturas revisadas el 23-12-2026 | la web usa las coordenadas fijas de `config/stations.json` |
 | velocidad | existe en el módem | no aporta al monitoreo ambiental estacionario inicial |
 | satélites | todas las filas revisadas valen `-1` | dato centinela, sin información útil |
 | voltaje | todas las filas revisadas valen `0` | constante no diagnóstica en el período |
-| temperatura/humedad genéricas de CALEFACTORCMAS | duplican conceptos ambientales | se prefieren PMS5003 y las columnas internas explícitas |
 
 ## Valores ausentes
 

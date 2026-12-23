@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#103b3a">
   <title>AUCA Cochrane | Monitoreo ambiental</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/leaflet-1.9.4/leaflet.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
@@ -72,11 +73,13 @@
           <h2>Estaciones AUCA</h2>
         </div>
         <p>
-          Los nombres, fotografías y ubicaciones validadas se incorporarán en
-          una siguiente etapa. Por ahora se utiliza el identificador AUCA.
+          Cada equipo mide temperatura y humedad en tres puntos: al aire libre
+          (externa), dentro del gabinete (interna) y dentro del sensor de
+          partículas (PMS5003). La ubicación y foto de AUCA 4 están pendientes.
         </p>
       </div>
       <div class="station-grid" id="station-grid" aria-live="polite"></div>
+      <div class="station-map" id="station-map" role="region" aria-label="Mapa de estaciones"></div>
     </section>
 
     <section class="section explorer-section" id="historicos">
@@ -106,6 +109,14 @@
             </div>
           </fieldset>
 
+          <div class="correction-control" id="correction-control">
+            <label for="correction-toggle">
+              <input type="checkbox" id="correction-toggle" aria-describedby="correction-hint">
+              Mostrar valores corregidos
+            </label>
+            <p class="control-note" id="correction-hint"></p>
+          </div>
+
           <button class="button button-primary download-trigger" id="download-trigger" type="button">
             Descargar selección CSV
           </button>
@@ -125,15 +136,15 @@
 
           <div class="stats-grid" aria-label="Estadísticas del período">
             <article>
-              <span>Mínimo</span>
+              <span id="stat-min-label">Mínimo</span>
               <strong id="stat-min">—</strong>
             </article>
             <article>
-              <span>Promedio</span>
+              <span id="stat-avg-label">Promedio</span>
               <strong id="stat-avg">—</strong>
             </article>
             <article>
-              <span>Máximo</span>
+              <span id="stat-max-label">Máximo</span>
               <strong id="stat-max">—</strong>
             </article>
             <article>
@@ -148,6 +159,10 @@
               No hay mediciones disponibles para esta selección.
             </div>
           </div>
+          <p class="correction-note" id="correction-note" hidden>
+            <span></span>
+            <a href="docs/Informe_de_calibración_de_sensores_de_bajo_costoPlantower_PMS5003__equipos_AUCA__frente_a_Grimm_11_D_Fracción_PM_2_5.pdf" target="_blank" rel="noopener">Ver informe de calibración</a>
+          </p>
         </div>
       </div>
     </section>
@@ -198,6 +213,7 @@
     </form>
   </dialog>
 
+  <script src="assets/vendor/leaflet-1.9.4/leaflet.js"></script>
   <script src="assets/vendor/chart.umd-4.4.1.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 </body>
