@@ -119,7 +119,9 @@ export class DataService {
   }
 
   pathsForPeriod(station, period) {
-    const months = Object.keys(station.months || {}).sort();
+    // Lo anterior a la instalación son pruebas: no se grafica ni se descarga.
+    const firstMonth = station.installed_at?.slice(0, 7) || "";
+    const months = Object.keys(station.months || {}).sort().filter((month) => month >= firstMonth);
     if (period === "total") return months.flatMap((month) => station.months[month]);
 
     const latest = timestamp(station.latest_at) || this.latestTimestamp(station.code) || Date.now();
@@ -142,7 +144,8 @@ export class DataService {
     const groups = await Promise.all(paths.map(async (path) => (
       parseCsv(await this.fetchText(path, this.manifest.updated_at))
     )));
-    const rows = groups.flat().sort((left, right) => timestamp(left.fecha) - timestamp(right.fecha));
+    const installedAt = timestamp(station.installed_at);
+    const rows = groups.flat().filter((row) => timestamp(row.fecha) >= installedAt).sort((left, right) => timestamp(left.fecha) - timestamp(right.fecha));
     if (period === "total" || !rows.length) {
       this.historyCache.set(cacheKey, rows);
       return rows;

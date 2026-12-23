@@ -131,7 +131,7 @@ function renderStationCards() {
         ${hasLocation(station) ? formatCoordinates(station) : "Sin ubicación"}
         ${pending ? "<em>Ubicación referencial, pendiente</em>" : ""}
       </p>
-      <p class="station-time">${latestDate ? `Actualizado ${formatDate(latestDate)}` : "Sin mediciones publicadas"}</p>
+      <p class="station-time">${latestDate ? `${station.installed_at ? "Actualizado" : "No instalado. Última prueba:"} ${formatDate(latestDate)}` : "Sin mediciones publicadas"}</p>
     `;
     card.addEventListener("click", () => openStation(station.code));
     card.addEventListener("keydown", (event) => {
@@ -285,7 +285,7 @@ async function updateExplorer() {
       : "No hay mediciones disponibles para esta selección.";
     elements.chartEmpty.hidden = state.currentPoints.length > 0;
     elements.chartCanvas.hidden = state.currentPoints.length === 0;
-    elements.chartState.textContent = `${PERIODS[state.period].label} · ${state.currentPoints.length.toLocaleString("es-CL")} datos`;
+    elements.chartState.textContent = `${station.installed_at ? "" : "Datos de prueba · "}${PERIODS[state.period].label} · ${state.currentPoints.length.toLocaleString("es-CL")} datos`;
     drawExplorer();
   } catch (error) {
     if (requestId !== state.requestId) return;
@@ -362,8 +362,10 @@ async function initialize() {
       : state.manifest.stations[0].code;
     elements.networkNumber.textContent = state.manifest.stations.length;
     elements.networkUpdated.textContent = formatDate(state.manifest.updated_at);
-    const months = new Set(state.manifest.stations.flatMap((station) => Object.keys(station.months || {})));
-    elements.availability.textContent = `${months.size} meses publicados · actualización horaria`;
+    const firstInstall = state.manifest.stations.map((station) => station.installed_at).filter(Boolean).sort()[0];
+    elements.availability.textContent = firstInstall
+      ? `Mediciones en terreno desde el ${formatDate(firstInstall, false)} · actualización horaria`
+      : "Actualización horaria";
     populateControls();
     renderStationCards();
     renderMap(elements.stationMap, state.manifest.stations, openStation);

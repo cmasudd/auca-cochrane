@@ -20,6 +20,10 @@ Fotografías (`assets/fotos/`) y coordenadas se definen en
 (`location_status: "referencial"`) y no tiene foto (`photo: null`) hasta que se
 confirme su instalación.
 
+`installed_at` marca el inicio de las mediciones en terreno. La web no grafica
+ni descarga lo anterior, que corresponde a pruebas; los CSV de `data/` lo
+conservan. Con `null` (AUCA 4) la estación se muestra como no instalada.
+
 ## Datos publicados
 
 - PM1, PM2.5 y PM10.
