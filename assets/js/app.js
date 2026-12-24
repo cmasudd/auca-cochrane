@@ -3,6 +3,7 @@ import { DataService, numericValue, timestamp } from "./data-service.js";
 import { scheduleChart, stateSummary, statistics } from "./charts.js";
 import { downloadSelection } from "./downloads.js";
 import { formatCoordinates, hasLocation, renderMap } from "./map.js";
+import { showVisits } from "./visits.js";
 
 const service = new DataService(CONFIG);
 const state = {
@@ -387,3 +388,4 @@ async function initialize() {
 }
 
 initialize();
+showVisits(document.querySelector("#visit-count"));

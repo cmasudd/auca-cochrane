@@ -74,6 +74,7 @@ assets/js/data-service.js     CSV, manifiesto y lectura reciente
 assets/js/charts.js           Chart.js y estadísticas
 assets/js/map.js              mapa Leaflet de estaciones
 assets/js/downloads.js        descarga seleccionada
+assets/js/visits.js           contador de visitas del pie de página
 assets/js/app.js              estado e interacciones
 config/stations.json          inventario de dispositivos
 scripts/                      exportación, validación y publicación

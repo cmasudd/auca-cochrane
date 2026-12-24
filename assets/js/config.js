@@ -3,6 +3,8 @@ export const CONFIG = {
   dataRoot: "data",
   liveApiBase: "https://api-sensores.cmasccp.cl/listarDatosEstructuradosV2",
   liveProjectId: 18,
+  visitsApiBase: "https://abacus.jasoncameron.dev",
+  visitsKey: "vfadcd5479f224797/visitas",
   liveRefreshMs: 10 * 60 * 1000,
   stationStaggerMs: 350,
   defaultStation: "HIRI-AUCA-1",

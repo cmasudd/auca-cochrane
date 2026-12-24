@@ -614,6 +614,11 @@
   margin: 0;
 }
 
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .download-dialog {
   width: min(calc(100% - 32px), 620px);
   padding: 0;
