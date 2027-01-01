@@ -1,0 +1,4 @@
+fecha,pm1_ugm3,pm25_ugm3,pm10_ugm3,temperatura_c,humedad_pct,temperatura_interna_c,humedad_interna_pct,relay,senal,temperatura_externa_c,humedad_externa_pct
+2027-01-01 00:02:54,3.226,7.085,7.463,25.949,32.737,33.249,21.048,0,31,14.783,59.214
+2027-01-01 00:07:54,0,0,0,27.861,29.696,34.504,19.21,0,31,14.712,58.58
+2027-01-01 00:12:53,0,0.263,0.356,29.193,27.951,35.007,18.486,0,30,14.787,58.773
